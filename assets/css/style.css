@@ -1115,6 +1115,182 @@ footer .logo {height:35px;}
 [data-bs-theme="dark"] .timeline-post-title a {color: #eee;}
 [data-bs-theme="dark"] .timeline-post-title a:hover {color: #D87CFF;}
 
+/* ==========================================================================
+   DRheEheAM Motion — 统一弹性微交互、下拉框与卡片动效
+   ========================================================================== */
+:root {
+  --dg-ease-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --dg-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --dg-ease-press: cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+@keyframes dgDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dgDropdownItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 顶栏下拉框：主题切换 / 用户菜单 / 导航子菜单 */
+.boxmoe_header .bs-theme.dropdown-menu.show,
+.boxmoe_header .logged-user-wrapper .dropdown-menu.show,
+.boxmoe_header .navbar-nav > li > .dropdown-menu.show {
+  transform-origin: top left;
+  animation: dgDropdownIn 0.24s var(--dg-ease-spring) both;
+}
+.boxmoe_header .bs-theme.dropdown-menu-end.show,
+.boxmoe_header .logged-user-wrapper .dropdown-menu-end.show {
+  transform-origin: top right;
+}
+.boxmoe_header .bs-theme.dropdown-menu.show > li,
+.boxmoe_header .logged-user-wrapper .dropdown-menu.show > li,
+.boxmoe_header .navbar-nav > li > .dropdown-menu.show > li {
+  animation: dgDropdownItemIn 0.22s var(--dg-ease-smooth) both;
+}
+.boxmoe_header .bs-theme.dropdown-menu.show > li:nth-child(1),
+.boxmoe_header .logged-user-wrapper .dropdown-menu.show > li:nth-child(1),
+.boxmoe_header .navbar-nav > li > .dropdown-menu.show > li:nth-child(1) { animation-delay: 15ms; }
+.boxmoe_header .bs-theme.dropdown-menu.show > li:nth-child(2),
+.boxmoe_header .logged-user-wrapper .dropdown-menu.show > li:nth-child(2),
+.boxmoe_header .navbar-nav > li > .dropdown-menu.show > li:nth-child(2) { animation-delay: 40ms; }
+.boxmoe_header .bs-theme.dropdown-menu.show > li:nth-child(3),
+.boxmoe_header .logged-user-wrapper .dropdown-menu.show > li:nth-child(3),
+.boxmoe_header .navbar-nav > li > .dropdown-menu.show > li:nth-child(3) { animation-delay: 65ms; }
+.boxmoe_header .bs-theme.dropdown-menu.show > li:nth-child(4),
+.boxmoe_header .logged-user-wrapper .dropdown-menu.show > li:nth-child(4),
+.boxmoe_header .navbar-nav > li > .dropdown-menu.show > li:nth-child(4) { animation-delay: 90ms; }
+
+/* 主题按钮与下拉图标微交互 */
+.boxmoe_header .bd-theme {
+  transition: transform 0.22s var(--dg-ease-spring), background-color 0.18s var(--dg-ease-smooth), color 0.18s var(--dg-ease-smooth);
+}
+.boxmoe_header .bd-theme i {
+  display: inline-block;
+  transition: transform 0.34s var(--dg-ease-spring);
+}
+.boxmoe_header .bd-theme:hover i {
+  transform: rotate(180deg) scale(1.06);
+}
+.boxmoe_header .bd-theme:active {
+  transform: scale(0.94);
+}
+.boxmoe_header .bs-theme .dropdown-item i,
+.boxmoe_header .logged-user-wrapper .dropdown-item i {
+  display: inline-block;
+  transition: transform 0.26s var(--dg-ease-spring);
+}
+.boxmoe_header .bs-theme .dropdown-item:hover .fa-sun-o {
+  transform: rotate(45deg) scale(1.1);
+}
+.boxmoe_header .bs-theme .dropdown-item:hover .fa-moon-o {
+  transform: rotate(-16deg) scale(1.1);
+}
+.boxmoe_header .bs-theme .dropdown-item:hover .fa-adjust {
+  transform: rotate(180deg) scale(1.06);
+}
+.boxmoe_header .logged-user-wrapper .dropdown-item {
+  border-radius: 8px;
+  transition: background-color 0.16s var(--dg-ease-smooth), color 0.16s var(--dg-ease-smooth), transform 0.2s var(--dg-ease-spring);
+}
+.boxmoe_header .logged-user-wrapper .dropdown-item:hover i {
+  transform: translateX(2px) scale(1.1);
+}
+.boxmoe_header .logged-user-wrapper .dropdown-item:hover .fa-cog {
+  transform: rotate(45deg);
+}
+.boxmoe_header .logged-user-wrapper .dropdown-item:active {
+  transform: scale(0.98);
+}
+
+.boxmoe_header .user-info-wrap {
+  transition: background-color 0.2s var(--dg-ease-smooth), border-color 0.2s var(--dg-ease-smooth), transform 0.22s var(--dg-ease-spring);
+}
+.boxmoe_header .user-info-wrap:active {
+  transform: scale(0.97);
+}
+.boxmoe_header .navbar .navbar-nav .nav-item .nav-link:active {
+  transform: scale(0.97);
+}
+
+/* 卡片与按钮弹性反馈 */
+.post-list,
+.timeline-card {
+  transition: transform 0.26s var(--dg-ease-smooth), box-shadow 0.26s var(--dg-ease-smooth), border-color 0.22s var(--dg-ease-smooth);
+}
+.post-list:hover,
+.timeline-card:hover {
+  transform: translateY(-3px);
+}
+.post-list:hover .post-list-img img:not([src*="loadz.svg"]) {
+  transform: scale(1.03);
+}
+
+.btn,
+.boxmoe_header .user-login,
+.boxmoe_header .user-reg,
+.timeline-actions .action-btn,
+.pagenav .page-link {
+  transition: background-color 0.18s var(--dg-ease-smooth), border-color 0.18s var(--dg-ease-smooth), color 0.18s var(--dg-ease-smooth), box-shadow 0.22s var(--dg-ease-smooth), transform 0.2s var(--dg-ease-spring);
+}
+.btn:active:not(:disabled),
+.boxmoe_header .user-login:active,
+.boxmoe_header .user-reg:active,
+.timeline-actions .action-btn:active,
+.pagenav .page-link:active {
+  transform: scale(0.97);
+}
+
+/* 弹窗与抽屉缓动优化 */
+.modal.fade .modal-dialog {
+  transition: transform 0.26s var(--dg-ease-spring), opacity 0.2s var(--dg-ease-smooth);
+}
+.boxmoe_header .offcanvas {
+  transition: transform 0.32s var(--dg-ease-smooth) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boxmoe_header .bs-theme.dropdown-menu.show,
+  .boxmoe_header .logged-user-wrapper .dropdown-menu.show,
+  .boxmoe_header .navbar-nav > li > .dropdown-menu.show,
+  .boxmoe_header .bs-theme.dropdown-menu.show > li,
+  .boxmoe_header .logged-user-wrapper .dropdown-menu.show > li,
+  .boxmoe_header .navbar-nav > li > .dropdown-menu.show > li {
+    animation: none !important;
+  }
+  .boxmoe_header .bd-theme,
+  .boxmoe_header .bd-theme i,
+  .boxmoe_header .bs-theme .dropdown-item i,
+  .boxmoe_header .logged-user-wrapper .dropdown-item,
+  .boxmoe_header .logged-user-wrapper .dropdown-item i,
+  .boxmoe_header .user-info-wrap,
+  .post-list,
+  .timeline-card,
+  .btn,
+  .boxmoe_header .user-login,
+  .boxmoe_header .user-reg,
+  .timeline-actions .action-btn,
+  .pagenav .page-link,
+  .modal.fade .modal-dialog,
+  .boxmoe_header .offcanvas {
+    transition: none !important;
+  }
+}
+
 
 
 
