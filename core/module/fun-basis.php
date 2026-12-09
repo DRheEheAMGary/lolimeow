@@ -141,9 +141,7 @@ function boxmoe_banner_hitokoto(){
 // 前端资源载入--------------------------boxmoe.com--------------------------
 function boxmoe_load_assets_header(){ 
     wp_enqueue_style('theme-style', boxmoe_theme_url() . '/assets/css/theme.min.css', array(), THEME_VERSION);
-    $style_path = get_template_directory() . '/assets/css/style.css';
-    $style_ver = is_file($style_path) ? (string) filemtime($style_path) : THEME_VERSION;
-    wp_enqueue_style('boxmoe-style', boxmoe_theme_url() . '/assets/css/style.css', array(), $style_ver);
+    wp_enqueue_style('boxmoe-style', boxmoe_theme_url() . '/assets/css/style.css', array(), THEME_VERSION);
     if(get_boxmoe('boxmoe_jquery_switch')){
         wp_enqueue_script('jquery-script', boxmoe_theme_url() . '/assets/js/jquery.min.js', array(), THEME_VERSION, true);
     }
