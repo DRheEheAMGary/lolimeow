@@ -529,31 +529,39 @@ function initPostFavorites() {
 // 主题切换初始化
 const ThemeSwitcher = (() => {
     "use strict";
-    const getStoredTheme = () => localStorage.getItem("theme");
+    const getStoredTheme = () => {
+        try { return localStorage.getItem("theme"); } catch (e) { return null; }
+    };
     const getPreferredTheme = () => {
         const storedTheme = getStoredTheme();
-        return storedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        if (storedTheme === "light" || storedTheme === "dark" || storedTheme === "auto") {
+            return storedTheme;
+        }
+        return "auto";
+    };
+    const resolveEffective = theme => {
+        if (theme === "auto") {
+            return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        return theme === "dark" ? "dark" : "light";
     };
     const setTheme = theme => {
-        const isAutoDark = theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.setAttribute("data-bs-theme", isAutoDark ? "dark" : theme);
+        document.documentElement.setAttribute("data-bs-theme", resolveEffective(theme));
     };
     const updateActiveState = (theme, focus = false) => {
-        const themeSwitcher = document.querySelector(`[data-bs-theme-value="${theme}"]`);
-        if (!themeSwitcher) return;
-
+        const matched = document.querySelectorAll(`[data-bs-theme-value="${theme}"]`);
         document.querySelectorAll("[data-bs-theme-value]").forEach(btn => {
-            btn.classList.toggle("active", btn === themeSwitcher);
-            btn.setAttribute("aria-pressed", btn === themeSwitcher);
+            const isMatch = btn.dataset.bsThemeValue === theme;
+            btn.classList.toggle("active", isMatch);
+            btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
         });
-        const mainThemeBtn = document.querySelector('.bd-theme i');
-        if (mainThemeBtn) {
-            mainThemeBtn.className = theme === 'light' ? 'fa fa-sun-o' :
-                                   theme === 'dark' ? 'fa fa-moon-o' :
-                                   'fa fa-adjust';
-        }
+        document.querySelectorAll('.bd-theme i').forEach(icon => {
+            icon.className = theme === 'light' ? 'fa fa-sun-o' :
+                             theme === 'dark' ? 'fa fa-moon-o' :
+                             'fa fa-adjust';
+        });
 
-        focus && themeSwitcher.focus();
+        if (focus && matched[0]) matched[0].focus();
     };
     const init = () => {
         const preferredTheme = getPreferredTheme();
@@ -562,14 +570,16 @@ const ThemeSwitcher = (() => {
         document.querySelectorAll("[data-bs-theme-value]").forEach(button => {
             button.addEventListener("click", () => {
                 const theme = button.dataset.bsThemeValue;
-                localStorage.setItem("theme", theme);
+                try { localStorage.setItem("theme", theme); } catch (e) {}
                 setTheme(theme);
                 updateActiveState(theme, true);
             });
         });
-        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
             const storedTheme = getStoredTheme();
-            storedTheme === "auto" && setTheme(getPreferredTheme());
+            if (!storedTheme || storedTheme === "auto") {
+                setTheme("auto");
+            }
         });
     };
 

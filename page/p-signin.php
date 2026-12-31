@@ -12,6 +12,7 @@ if (is_user_logged_in()){
    exit;
 }
 ?>
+<!DOCTYPE html>
 <html <?php language_attributes(); ?>>
     <head>
    <meta charset="utf-8">
@@ -72,7 +73,7 @@ if (is_user_logged_in()){
                         <label for="password" class="form-label">密码<span class="text-danger">*</span></label>
                         <div class="password-field position-relative">
                            <input type="password" name="password" class="form-control fakePassword" id="password" required>
-                           <span><i class="bi bi-eye-slash passwordToggler"></i></span>
+                           <span><i class="fa fa-eye-slash passwordToggler"></i></span>
                            <div class="invalid-feedback">请输入密码。</div>
                         </div>
                      </div>

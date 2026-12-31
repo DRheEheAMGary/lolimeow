@@ -10,6 +10,8 @@ if(!defined('ABSPATH')){echo'Look your sister';exit;}?>
     <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||((!t||t==='auto')&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-bs-theme',d?'dark':'light');}catch(e){}})();</script>
     <title><?php echo boxmoe_theme_title(); ?></title>
     <link rel="icon" href="<?php echo boxmoe_favicon(); ?>" type="image/x-icon">
     <?php boxmoe_keywords(); ?>
@@ -91,6 +93,9 @@ if(!defined('ABSPATH')){echo'Look your sister';exit;}?>
                     <a href="<?php echo boxmoe_get_user_profile_url(get_current_user_id()); ?>" class="mobile-menu-item">
                       <i class="fa fa-user-circle"></i>
                       <span>个人主页</span></a>
+                    <a href="<?php echo esc_url(home_url('/usersettings')); ?>" class="mobile-menu-item">
+                      <i class="fa fa-sliders"></i>
+                      <span>个人设置</span></a>
                       <?php if(current_user_can('manage_options')): ?>
                     <a href="<?php echo admin_url(); ?>" class="mobile-menu-item">
                       <i class="fa fa-cog"></i>

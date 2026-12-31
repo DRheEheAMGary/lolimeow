@@ -10,6 +10,7 @@ if (!defined('ABSPATH')) { echo 'Look your sister'; exit; }
 $loginUrl    = function_exists('sso_login_link') ? sso_login_link('/') : wp_login_url();
 $registerUrl = 'https://sso.dreamgary.cn/register/';
 ?>
+<!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
   <meta charset="utf-8">
@@ -81,7 +82,7 @@ $registerUrl = 'https://sso.dreamgary.cn/register/';
 
           <div class="text-center mt-5">
             <div class="small mb-3 mb-lg-0 text-body-tertiary">
-              Copyright © 2025
+              Copyright © <?php echo esc_html(date_i18n('Y')); ?>
               <span class="text-primary"><a href="<?php echo esc_url(home_url('/')); ?>"><?php echo esc_html(get_bloginfo('name')); ?></a></span>
               | Theme by
               <span class="text-primary"><a href="https://www.boxmoe.com">Boxmoe</a></span> powered by WordPress

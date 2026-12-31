@@ -68,6 +68,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     
                     // 更新评论计数
                     updateCommentCount();
+                    const parentField = document.querySelector('#comment_parent');
+                    if (parentField) parentField.value = '0';
+                    const cancelBtn = document.getElementById('cancel-comment-reply-link');
+                    if (cancelBtn) cancelBtn.style.display = 'none';
                     
                     showMessage(data.data.message || '评论提交成功！', 'success');
                 } else {
@@ -334,6 +338,8 @@ function initCommentReply() {
         cancelReply.addEventListener('click', (e) => {
             e.preventDefault();
             cancelReply.style.display = 'none';
+            const parentInput = document.querySelector('#comment_parent');
+            if (parentInput) parentInput.value = '0';
             if (originalPosition) {
                 originalPosition.appendChild(commentForm);
             }

@@ -41,26 +41,30 @@ if(!defined('ABSPATH')){echo'Look your sister';exit;}?>
     echo preg_replace('/\n/', "\n    ", trim($wp_footer_output))."\n    ";
     ?>
     <?php echo get_boxmoe('boxmoe_diy_code_footer'); ?>
+    <style>
+    .toast {
+      transition: transform .3s ease-out !important;
+      transform: translateX(100%);
+    }
+    .toast.fade.show {
+      transform: translateX(0);
+    }
+    @keyframes fadeInUp{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:translateY(0)}}
+    .post-list,.shuoshuo-post{opacity:0;transform:translateY(40px)}
+    .post-list.revealed,.shuoshuo-post.revealed{animation:fadeInUp .6s ease-out forwards}
+    @media (prefers-reduced-motion: reduce){.post-list,.shuoshuo-post{opacity:1;transform:none;animation:none!important}}
+    </style>
+    <script>
+    (function(){
+        var els=document.querySelectorAll('.post-list,.shuoshuo-post');
+        if(!els.length) return;
+        if(!('IntersectionObserver' in window)||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+            els.forEach(function(e){e.classList.add('revealed')});
+            return;
+        }
+        var o=new IntersectionObserver(function(entries){entries.forEach(function(entry){entry.isIntersecting&&(entry.target.classList.add('revealed'),o.unobserve(entry.target))})},{threshold:.1});
+        els.forEach(function(e){o.observe(e)});
+    })();
+    </script>
   </body>
 </html>
-<style>
-.toast {
-  transition: transform .3s ease-out !important;
-    transform: translateX(100%);
-}
-
-.toast.fade.show {
-    transform: translateX(0);
-}
-@keyframes fadeInUp{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:translateY(0)}}
-.post-list,.shuoshuo-post{opacity:0;transform:translateY(40px)}
-.post-list.revealed,.shuoshuo-post.revealed{animation:fadeInUp .6s ease-out forwards}
-</style>
-<script>
-(function(){
-    var els=document.querySelectorAll('.post-list,.shuoshuo-post');
-    if(!els.length||!('IntersectionObserver' in window)) return;
-    var o=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(e.target.classList.add('revealed'),o.unobserve(e.target))})},{threshold:.1});
-    els.forEach(function(e){o.observe(e)});
-})();
-</script>

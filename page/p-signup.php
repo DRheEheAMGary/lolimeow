@@ -12,6 +12,7 @@ if (is_user_logged_in()){
     exit;
  }
 ?>
+<!DOCTYPE html>
 <html <?php language_attributes(); ?>>
     <head>
    <meta charset="utf-8">
@@ -83,7 +84,7 @@ if (is_user_logged_in()){
                               <label for="formSignUpPassword" class="form-label">密码<span class="text-danger">*</span></label>
                               <div class="password-field position-relative">
                                  <input type="password" class="form-control fakePassword" name="password" id="formSignUpPassword" required="">
-                                 <span><i class="bi bi-eye-slash passwordToggler"></i></span>
+                                 <span><i class="fa fa-eye-slash passwordToggler"></i></span>
                                  <div class="invalid-feedback">请输入密码。</div>
                               </div>
                            </div>
@@ -91,7 +92,7 @@ if (is_user_logged_in()){
                               <label for="formSignUpConfirmPassword" class="form-label">确认密码<span class="text-danger">*</span></label>
                               <div class="password-field position-relative">
                                  <input type="password" class="form-control fakePassword" name="confirmpassword" id="formSignUpConfirmPassword" required="">
-                                 <span><i class="bi bi-eye-slash passwordToggler"></i></span>
+                                 <span><i class="fa fa-eye-slash passwordToggler"></i></span>
                                  <div class="invalid-feedback">请输入确认密码。</div>
                               </div>
                            </div>                          

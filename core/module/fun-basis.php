@@ -13,7 +13,7 @@ if(!defined('ABSPATH')){
 // 常量定义--------------------------boxmoe.com--------------------------
 $themedata = wp_get_theme();
 $themeversion = $themedata['Version'];
-define('THEME_VERSION', $themeversion);
+define('THEME_VERSION', $themeversion . '.20261231');
 
 
 // 随机字符串--------------------------boxmoe.com--------------------------
@@ -216,7 +216,7 @@ function boxmoe_load_assets_footer(){?>
                 </a>
                 <?php endif; ?>
                 <?php if(get_boxmoe('boxmoe_social_email')): ?>
-                <a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&email=<?php echo get_boxmoe('boxmoe_social_email'); ?>" class="text-reset btn btn-social btn-email" target="_blank">
+                <a href="mailto:<?php echo esc_attr(get_boxmoe('boxmoe_social_email')); ?>" class="text-reset btn btn-social btn-email">
                   <i class="fa fa-envelope"></i>
                 </a>
                 <?php endif; ?>

@@ -12,6 +12,7 @@ if (is_user_logged_in()){
     exit;
  }
 ?>
+<!DOCTYPE html>
 <html <?php language_attributes(); ?>>
     <head>
    <meta charset="utf-8">
@@ -33,8 +34,17 @@ if (is_user_logged_in()){
                      <a href="<?php echo home_url(); ?>">
                      <?php boxmoe_logo(); ?></a>
                      <h1 class="mb-1">重置密码</h1>
+                     <?php if (function_exists('sso_native_login_disabled') && sso_native_login_disabled()): ?>
+                     <p class="mb-0">本站账号统一由 DRheEheAM SSO 管理，请前往统一认证重置密码。</p>
+                     <?php else: ?>
                      <p class="mb-0">请输入您的邮箱，我们将发送重置密码的链接。</p>
+                     <?php endif; ?>
                   </div>
+                  <?php if (function_exists('sso_native_login_disabled') && sso_native_login_disabled()): ?>
+                  <div class="d-grid gap-2 mb-5">
+                     <a class="btn btn-primary" href="https://sso.dreamgary.cn/forgot/">前往 DRheEheAM SSO 重置密码</a>
+                  </div>
+                  <?php else: ?>
                   <form class="needs-validation mb-5" id="resetPasswordForm" novalidate>
                      <?php wp_nonce_field('reset_password_action', 'reset_password_nonce'); ?>
                      <?php if(function_exists('cfturnstile_field_show')): cfturnstile_field_show('', '', 'wordpress-reset', '-'.wp_rand()); endif; ?>
@@ -51,6 +61,7 @@ if (is_user_logged_in()){
                         <button class="btn btn-primary" type="submit" id="resetSubmitBtn">发送重置链接</button>
                      </div>
                   </form>
+                  <?php endif; ?>
                   <div class="text-center">
                      <a href="<?php echo boxmoe_sign_in_link_page(); ?>" class="icon-link icon-link-hover">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">

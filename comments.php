@@ -11,7 +11,7 @@ if(!isset($user_ID)) {
   ?>
                 <div class="post-comments" id="comments-container">
                     <?php if (get_boxmoe('boxmoe_comment_switch')) :?>
-                    <h2 class="mb-7" id="comments-container">评论（已关闭）</h2>
+                    <h2 class="mb-7">评论（已关闭）</h2>
                     <?php else:?>
                     <h2>评论（<?php comments_number('0', '1', '%'); ?>）</h2>
                     <?php endif;?>
@@ -177,20 +177,20 @@ if(!isset($user_ID)) {
                                 <?php if (! is_user_logged_in() ):?>
                                 <div class="guest-inputs" >                                   
                                     <div class="input-group">
-                                        <span class="input-group-text" id="author"><i class="fa fa-user"></i></span>
-                                        <input id="author" class="form-control" name="author" type="text" tabindex="1" 
+                                        <span class="input-group-text" id="author-addon"><i class="fa fa-user"></i></span>
+                                        <input id="author" class="form-control" name="author" type="text"
                                             value="<?php echo esc_attr(get_comment_author_info('comment_author')); ?>" 
                                             placeholder="昵称 *">
                                     </div>
                                     <div class="input-group">
-                                        <span class="input-group-text" id="email"><i class="fa fa-envelope"></i></span>
-                                        <input id="email" class="form-control" name="email" type="email" tabindex="2" 
+                                        <span class="input-group-text" id="email-addon"><i class="fa fa-envelope"></i></span>
+                                        <input id="email" class="form-control" name="email" type="email"
                                             value="<?php echo esc_attr(get_comment_author_info('comment_author_email')); ?>" 
                                             placeholder="邮箱 *">
                                     </div>
                                     <div class="input-group">
-                                        <span class="input-group-text" id="url"><i class="fa fa-link"></i></span>
-                                        <input id="url" class="form-control" name="url" type="url" tabindex="3" 
+                                        <span class="input-group-text" id="url-addon"><i class="fa fa-link"></i></span>
+                                        <input id="url" class="form-control" name="url" type="url"
                                             value="<?php echo esc_attr(get_comment_author_info('comment_author_url')); ?>" 
                                             placeholder="网址(选填)">
                                     </div>
@@ -205,7 +205,7 @@ if(!isset($user_ID)) {
                             $custom_emoji_packs = function_exists('wp_custom_emojis_get_all_packs') ? wp_custom_emojis_get_all_packs() : array();
                             ?>
                             <div class="comment-form-comment">
-                                <textarea id="comment" name="comment" tabindex="4" placeholder="写下您的评论..." rows="4" required></textarea>
+                                <textarea id="comment" name="comment" placeholder="写下您的评论..." rows="4" required></textarea>
                                 <?php if (!empty($custom_emoji_packs)): ?>
                                 <script>var wpCustomEmojiPacks = <?php echo json_encode($custom_emoji_packs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>;</script>
                                 <?php endif; ?>
@@ -229,13 +229,13 @@ if(!isset($user_ID)) {
                                         </button>
                                     </div>
                                     <div class="toolbar-right">
-                                        <label class="private-comment">
+                                        <span class="private-comment">
                                             <input class="form-check-input" type="checkbox" name="private_comment" id="private_comment">
                                             <label class="form-check-label" for="private_comment">仅作者可见</label>
-                                        </label>
+                                        </span>
                                         <div class="form-submit">
                                              <?php do_action('comment_form', $post->ID); ?>
-                                            <button type="submit" name="submit" type="submit" id="submit" tabindex="5" class="submit-btn">
+                                            <button type="submit" name="submit" id="submit" class="submit-btn">
                                                 <i class="fa fa-paper-plane"></i> 发表评论
                                             </button>
                                         </div>

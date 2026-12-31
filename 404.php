@@ -7,6 +7,7 @@
 //boxmoe.com===安全设置=阻止直接访问主题文件
 if(!defined('ABSPATH')){echo'Look your sister';exit;}
 ?>
+<!DOCTYPE html>
 <html <?php language_attributes(); ?>>
     <head>
    <meta charset="utf-8">

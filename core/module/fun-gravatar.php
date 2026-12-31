@@ -38,7 +38,7 @@ function boxmoe_getavatar_host() {
             $gravatar_Url = 'wavatar.com/avatar';
             break;
         default:
-            $gravatar_Url = 'dn-qiniu-avatar.qbox.me/avatar';
+            $gravatar_Url = 'cravatar.cn/avatar';
     }
     return $gravatar_Url;
 }
@@ -58,6 +58,7 @@ function boxmoe_qqavatar_host() {
             break;
         case 'Q4':
             $qqavatar_Url = 'q4.qlogo.cn';
+            break;
         default:
             $qqavatar_Url = 'q2.qlogo.cn';
     }

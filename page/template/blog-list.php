@@ -28,9 +28,7 @@ if(!defined('ABSPATH')){echo'Look your sister';exit;}
                     <span class="shuoshuo-time"><?php echo get_the_time('m-d H:i'); ?></span>
                 </div>
                 <div class="shuoshuo-content">
-                    <a <?php echo boxmoe_article_new_window(); ?> href="<?php the_permalink(); ?>" style="color:inherit;text-decoration:none;">
                     <?php the_content(); ?>
-                    </a>
                 </div>
                 <div class="shuoshuo-actions">
                     <span class="shuoshuo-stat">
@@ -38,6 +36,9 @@ if(!defined('ABSPATH')){echo'Look your sister';exit;}
                     </span>
                     <a <?php echo boxmoe_article_new_window(); ?> href="<?php the_permalink(); ?>#comments-container" class="shuoshuo-stat">
                         <i class="fa fa-comments-o"></i><?php echo get_comments_number(); ?>
+                    </a>
+                    <a <?php echo boxmoe_article_new_window(); ?> href="<?php the_permalink(); ?>" class="shuoshuo-link">
+                        <span>查看详情</span><i class="fa fa-angle-right"></i>
                     </a>
                 </div>
             </div>
